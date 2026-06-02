@@ -1,70 +1,275 @@
-[![Build Status](https://travis-ci.org/Automattic/_s.svg?branch=master)](https://travis-ci.org/Automattic/_s)
+# Studio60 Challenge V1
 
-_s
-===
+French version available at the bottom of this file.
 
-Hi. I'm a starter theme called `_s`, or `underscores`, if you like. I'm a theme meant for hacking so don't use me as a Parent Theme. Instead try turning me into the next, most awesome, WordPress theme out there. That's what I'm here for.
+WordPress challenge project built with a custom theme based on Underscores.
 
-My ultra-minimal CSS might make me look like theme tartare but that means less stuff to get in your way when you're designing your awesome theme. Here are some of the other more interesting things you'll find here:
+Live site: https://challenge.bpm2025.ch/
 
-* A modern workflow with a pre-made command-line interface to turn your project into a more pleasant experience.
-* A just right amount of lean, well-commented, modern, HTML5 templates.
-* A custom header implementation in `inc/custom-header.php`. Just add the code snippet found in the comments of `inc/custom-header.php` to your `header.php` template.
-* Custom template tags in `inc/template-tags.php` that keep your templates clean and neat and prevent code duplication.
-* Some small tweaks in `inc/template-functions.php` that can improve your theming experience.
-* A script at `js/navigation.js` that makes your menu a toggled dropdown on small screens (like your phone), ready for CSS artistry. It's enqueued in `functions.php`.
-* 2 sample layouts in `sass/layouts/` made using CSS Grid for a sidebar on either side of your content. Just uncomment the layout of your choice in `sass/style.scss`.
-Note: `.no-sidebar` styles are automatically loaded.
-* Smartly organized starter CSS in `style.css` that will help you to quickly get your design off the ground.
-* Full support for `WooCommerce plugin` integration with hooks in `inc/woocommerce.php`, styling override woocommerce.css with product gallery features (zoom, swipe, lightbox) enabled.
-* Licensed under GPLv2 or later. :) Use it to make something cool.
+GitHub repository: https://github.com/housss77/Studio60_ChallengeV1.git
 
-Installation
----------------
+## Overview
 
-### Requirements
+This project is Version 1 of the Studio60 technical challenge. It is a WordPress website deployed on real hosting, with a custom one-page homepage and dynamic content managed from the WordPress admin dashboard.
 
-`_s` requires the following dependencies:
+The theme started from Underscores and was adapted for the Studio60 challenge requirements.
 
-- [Node.js](https://nodejs.org/)
-- [Composer](https://getcomposer.org/)
+## Main Features
 
-### Quick Start
+- One-page homepage with sections:
+  - Hero
+  - About
+  - Services
+  - Projects
+  - Contact
+- Custom header with navigation.
+- Custom footer.
+- Responsive layout for desktop and mobile.
+- Archive and single pages for Services and Projects.
+- Dynamic Services and Projects via Custom Post Types.
+- ACF fields for editable homepage and project metadata.
+- WPML support for French/English content and theme strings.
+- Gravity Forms integration for the contact form.
 
-Clone or download this repository, change its name to something else (like, say, `megatherium-is-awesome`), and then you'll need to do a six-step find and replace on the name in all the templates.
+## WordPress Structure
 
-1. Search for `'_s'` (inside single quotations) to capture the text domain and replace with: `'megatherium-is-awesome'`.
-2. Search for `_s_` to capture all the functions names and replace with: `megatherium_is_awesome_`.
-3. Search for `Text Domain: _s` in `style.css` and replace with: `Text Domain: megatherium-is-awesome`.
-4. Search for <code>&nbsp;_s</code> (with a space before it) to capture DocBlocks and replace with: <code>&nbsp;Megatherium_is_Awesome</code>.
-5. Search for `_s-` to capture prefixed handles and replace with: `megatherium-is-awesome-`.
-6. Search for `_S_` (in uppercase) to capture constants and replace with: `MEGATHERIUM_IS_AWESOME_`.
+The theme registers two Custom Post Types:
 
-Then, update the stylesheet header in `style.css`, the links in `footer.php` with your own information and rename `_s.pot` from `languages` folder to use the theme's slug. Next, update or delete this readme.
+- `service`
+- `projet`
 
-### Setup
+The homepage uses ACF fields such as:
 
-To start using all the tools that come with `_s`  you need to install the necessary Node.js and Composer dependencies :
+- `hero_title`
+- `hero_subtitle`
+- `hero_button_text`
+- `hero_button_url`
+- `hero_image`
+- `about_text`
 
-```sh
-$ composer install
-$ npm install
+Project metadata uses ACF fields such as:
+
+- `project_client`
+- `technologies`
+- `lien_du_projet`
+- `project_url`
+
+## Plugins Used
+
+- Advanced Custom Fields
+- WPML Multilingual CMS
+- WPML String Translation
+- ACFML
+- Gravity Forms
+
+## Deployment
+
+Deployment is currently handled by SFTP to the active WordPress theme folder:
+
+```text
+./sites/challenge.bpm2025.ch/wp-content/themes/studio60-challenge
 ```
 
-### Available CLI commands
+After uploading files:
 
-`_s` comes packed with CLI commands tailored for WordPress theme development :
+1. Purge the WordPress/site cache.
+2. Hard refresh the browser.
+3. Check the stylesheet version query string if needed.
 
-- `composer lint:wpcs` : checks all PHP files against [PHP Coding Standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/php/).
-- `composer lint:php` : checks all PHP files for syntax errors.
-- `composer make-pot` : generates a .pot file in the `languages/` directory.
-- `npm run compile:css` : compiles SASS files to css.
-- `npm run compile:rtl` : generates an RTL stylesheet.
-- `npm run watch` : watches all SASS files and recompiles them to css when they change.
-- `npm run lint:scss` : checks all SASS files against [CSS Coding Standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/css/).
-- `npm run lint:js` : checks all JavaScript files against [JavaScript Coding Standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/javascript/).
-- `npm run bundle` : generates a .zip archive for distribution, excluding development and system files.
+## GitHub Deployment Sync
 
-Now you're ready to go! The next step is easy to say, but harder to do: make an awesome WordPress theme. :)
+The repository includes a GitHub Actions workflow:
 
-Good luck!
+```text
+.github/workflows/deploy.yml
+```
+
+It deploys the theme by SFTP when changes are pushed to the `main` branch.
+
+Required GitHub repository secrets:
+
+- `SFTP_HOST`
+- `SFTP_USERNAME`
+- `SFTP_PASSWORD`
+- `SFTP_PORT`
+- `SFTP_REMOTE_PATH`
+
+Recommended values:
+
+```text
+SFTP_HOST=hp4vv3.ftp.infomaniak.com
+SFTP_PORT=22
+SFTP_REMOTE_PATH=./sites/challenge.bpm2025.ch/wp-content/themes/studio60-challenge
+```
+
+The username and password must be added in GitHub Secrets, not committed to the repository.
+
+## Important Security Note
+
+Do not commit `.vscode/sftp.json`.
+
+This file contains SFTP credentials and is intentionally ignored by Git.
+
+## Admin Checklist
+
+Before final review, confirm in WordPress:
+
+- The homepage is set under **Settings > Reading**.
+- FR and EN menus are assigned correctly.
+- WPML String Translation entries are translated.
+- Services and Projects are translated where required.
+- Featured images are connected in WPML Media Translation.
+- Gravity Forms contact form is inserted on the homepage.
+
+## Development Notes
+
+Useful PHP syntax checks:
+
+```bash
+php -l front-page.php
+php -l functions.php
+php -l header.php
+php -l footer.php
+php -l archive-projet.php
+php -l archive-service.php
+php -l single-projet.php
+php -l single-service.php
+```
+
+---
+
+# Studio60 Challenge V1 - Version française
+
+Projet WordPress réalisé pour la Version 1 du challenge technique Studio60.
+
+Site en ligne : https://challenge.bpm2025.ch/
+
+Dépôt GitHub : https://github.com/housss77/Studio60_ChallengeV1.git
+
+## Présentation
+
+Ce projet est la première version du challenge technique Studio60. Il s’agit d’un site WordPress installé sur un hébergement réel, avec un thème personnalisé basé sur Underscores.
+
+Le site contient une page d’accueil one-page, des contenus dynamiques administrables depuis WordPress, ainsi que des pages archives et détails pour les services et les projets.
+
+## Fonctionnalités principales
+
+- Page d’accueil structurée en sections :
+  - Hero
+  - À propos
+  - Services
+  - Projets / Réalisations
+  - Contact
+- Header personnalisé avec navigation.
+- Footer personnalisé.
+- Design responsive desktop et mobile.
+- Pages archives et pages détail pour les Services et les Projets.
+- Services et Projets gérés via Custom Post Types.
+- Champs personnalisés ACF pour la page d’accueil et les métadonnées projets.
+- Gestion bilingue FR / EN avec WPML.
+- Formulaire de contact via Gravity Forms.
+
+## Structure WordPress
+
+Le thème déclare deux Custom Post Types :
+
+- `service`
+- `projet`
+
+La page d’accueil utilise notamment les champs ACF suivants :
+
+- `hero_title`
+- `hero_subtitle`
+- `hero_button_text`
+- `hero_button_url`
+- `hero_image`
+- `about_text`
+
+Les projets utilisent notamment les champs ACF suivants :
+
+- `project_client`
+- `technologies`
+- `lien_du_projet`
+- `project_url`
+
+## Plugins utilisés
+
+- Advanced Custom Fields
+- WPML Multilingual CMS
+- WPML String Translation
+- ACFML
+- Gravity Forms
+
+## Déploiement
+
+Le déploiement actuel se fait par SFTP vers le dossier du thème actif :
+
+```text
+./sites/challenge.bpm2025.ch/wp-content/themes/studio60-challenge
+```
+
+Après chaque upload :
+
+1. Purger le cache WordPress/site.
+2. Faire un hard refresh du navigateur.
+3. Vérifier la version du fichier CSS si nécessaire.
+
+## Synchronisation GitHub / hébergement
+
+Le dépôt GitHub inclut un workflow GitHub Actions :
+
+```text
+.github/workflows/deploy.yml
+```
+
+Ce workflow déploie le thème par SFTP à chaque push sur la branche `main`.
+
+Secrets GitHub requis :
+
+- `SFTP_HOST`
+- `SFTP_USERNAME`
+- `SFTP_PASSWORD`
+- `SFTP_PORT`
+- `SFTP_REMOTE_PATH`
+
+Valeurs recommandées :
+
+```text
+SFTP_HOST=hp4vv3.ftp.infomaniak.com
+SFTP_PORT=22
+SFTP_REMOTE_PATH=./sites/challenge.bpm2025.ch/wp-content/themes/studio60-challenge
+```
+
+Le nom d’utilisateur et le mot de passe doivent être ajoutés dans GitHub Secrets, jamais dans le dépôt.
+
+## Note de sécurité
+
+Ne pas commit le fichier `.vscode/sftp.json`.
+
+Ce fichier contient des identifiants SFTP et est volontairement ignoré par Git.
+
+## Checklist admin
+
+Avant la revue finale, vérifier dans WordPress :
+
+- La page d’accueil est définie dans **Réglages > Lecture**.
+- Les menus FR et EN sont bien assignés.
+- Les chaînes WPML String Translation sont traduites.
+- Les Services et Projets sont traduits si nécessaire.
+- Les images mises en avant sont connectées via WPML Media Translation.
+- Le formulaire Gravity Forms est bien présent sur la page d’accueil.
+
+## Notes de développement
+
+Commandes utiles pour vérifier la syntaxe PHP :
+
+```bash
+php -l front-page.php
+php -l functions.php
+php -l header.php
+php -l footer.php
+php -l archive-projet.php
+php -l archive-service.php
+php -l single-projet.php
+php -l single-service.php
+```
